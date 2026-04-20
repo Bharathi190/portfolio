@@ -26,6 +26,71 @@
   --head:     'Syne', sans-serif;
   --body:     'DM Sans', sans-serif;
 }
+
+/* ── LIGHT MODE ── */
+body.light{
+  --bg:    #f4f2ff;
+  --bg2:   #edeaff;
+  --white: #120e2e;
+  --muted: #6b60a0;
+  --card:  rgba(0,0,0,0.03);
+  --card-b:rgba(0,0,0,0.08);
+}
+body.light ::-webkit-scrollbar-track{background:#f4f2ff}
+body.light .hero-grid{background-image:linear-gradient(rgba(61,26,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(61,26,255,.05) 1px,transparent 1px)}
+body.light nav{background:rgba(244,242,255,.82)}
+body.light #statsband{background:linear-gradient(180deg,rgba(61,26,255,.06),rgba(255,45,120,.04))}
+body.light .marquee-wrap::before{background:linear-gradient(90deg,#f4f2ff,transparent)}
+body.light .marquee-wrap::after{background:linear-gradient(270deg,#f4f2ff,transparent)}
+body.light footer{border-color:rgba(0,0,0,.08)}
+
+/* ── THEME TOGGLE ── */
+#theme-toggle{
+  width:42px;height:42px;border-radius:50%;
+  border:1.5px solid var(--card-b);
+  background:var(--card);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;cursor:none;
+  transition:.3s ease;
+  flex-shrink:0;
+}
+#theme-toggle:hover{border-color:var(--cyan);background:rgba(0,229,255,.08);transform:rotate(20deg)}
+
+/* ── DOWNLOAD RESUME BTN ── */
+.btn-download{
+  background:linear-gradient(135deg,rgba(0,229,255,.12),rgba(61,26,255,.12));
+  color:var(--cyan);
+  border:1.5px solid rgba(0,229,255,.3);
+}
+.btn-download:hover{background:linear-gradient(135deg,rgba(0,229,255,.2),rgba(61,26,255,.2));border-color:var(--cyan);box-shadow:0 0 25px rgba(0,229,255,.2)}
+
+/* ── COPY EMAIL BUTTON ── */
+.copy-email-wrap{
+  display:flex;align-items:center;gap:.75rem;
+  flex:1;
+}
+.copy-btn{
+  margin-left:auto;flex-shrink:0;
+  width:34px;height:34px;
+  border-radius:8px;
+  border:1px solid rgba(255,255,255,.1);
+  background:rgba(255,255,255,.05);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.85rem;cursor:none;
+  transition:.25s;
+  position:relative;
+}
+.copy-btn:hover{background:rgba(0,229,255,.1);border-color:rgba(0,229,255,.3)}
+.copy-tooltip{
+  position:absolute;bottom:calc(100% + 8px);right:0;
+  background:var(--cyan);color:#000;
+  font-size:.65rem;font-weight:700;letter-spacing:.06em;
+  padding:.25rem .6rem;border-radius:6px;white-space:nowrap;
+  opacity:0;transform:translateY(4px);
+  transition:.2s ease;pointer-events:none;
+}
+.copy-btn.copied .copy-tooltip{opacity:1;transform:translateY(0)}
+.copy-btn.copied{background:rgba(0,229,255,.15);border-color:var(--cyan)}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{
@@ -935,9 +1000,12 @@ footer b{
     <li><a href="#education">Education</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
-  <button class="hamburger" id="hbg" aria-label="Menu">
-    <span></span><span></span><span></span>
-  </button>
+  <div style="display:flex;align-items:center;gap:.75rem">
+    <button id="theme-toggle" aria-label="Toggle theme" title="Toggle light/dark">🌙</button>
+    <button class="hamburger" id="hbg" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
 </nav>
 
 <!-- ═══════════ HERO ═══════════ -->
@@ -963,6 +1031,7 @@ footer b{
       <div class="hero-ctas">
         <a href="#contact" class="btn btn-primary magnetic">Get In Touch →</a>
         <a href="#experience" class="btn btn-outline magnetic">View Work</a>
+        <a href="Bharathi_Devops_Resume_2026_8.pdf" download class="btn btn-download magnetic">⬇ Download CV</a>
       </div>
     </div>
 
@@ -1196,10 +1265,7 @@ footer b{
           <div class="skill-header"><span class="sk-name">Cert-Manager & SSL</span><span class="sk-pct">85%</span></div>
           <div class="sk-track"><div class="sk-fill sk-a" data-pct="85"></div></div>
         </div>
-        <div class="skill-item">
-          <div class="skill-header"><span class="sk-name">Azure Service Bus</span><span class="sk-pct">78%</span></div>
-          <div class="sk-track"><div class="sk-fill sk-b" data-pct="78"></div></div>
-        </div>
+
         <div class="skill-item">
           <div class="skill-header"><span class="sk-name">Linux / Ubuntu</span><span class="sk-pct">88%</span></div>
           <div class="sk-track"><div class="sk-fill sk-c" data-pct="88"></div></div>
@@ -1245,7 +1311,7 @@ footer b{
     <div class="rv">
       <div class="sec-tag">Career</div>
       <h2 class="sec-title">Work Experience</h2>
-      <p class="sec-sub">End-to-end DevOps infrastructure delivered across AI and Blockchain platforms since December 2022.</p>
+      <p class="sec-sub">Designed end-to-end DevOps infrastructure across AI and Blockchain platforms since December 2022.</p>
     </div>
     <div class="timeline">
       <div class="exp-card rv" data-num="01">
@@ -1290,7 +1356,7 @@ footer b{
           </div>
           <div class="exp-date">June 2023 – Present</div>
         </div>
-        <p class="exp-desc">Established Hyperledger Fabric network on AKS managing UI, Node.js applications, and analytics services across multiple environments using rolling deployments to minimize downtime. Sustained full network lifecycle including peer nodes, ordering nodes, and channel configuration with proactive monitoring and automated recovery.</p>
+        <p class="exp-desc">Developed a Hyperledger Fabric network on AKS managing UI, Node.js applications, and analytics services across multiple environments using rolling deployments to minimize downtime. Sustained full network lifecycle including peer nodes, ordering nodes, and channel configuration with proactive monitoring and automated recovery.</p>
         <div class="exp-tags">
           <span class="etag et-p">Hyperledger Fabric</span><span class="etag et-i">AKS</span>
           <span class="etag et-c">Rolling Deploy</span><span class="etag et-a">Node.js</span>
@@ -1451,9 +1517,15 @@ footer b{
       <div class="contact-cards">
         <a href="mailto:bharathi2mm2@gmail.com" class="contact-card rv left">
           <div class="c-icon" style="background:rgba(255,45,120,.1)">📧</div>
-          <div>
-            <div class="c-label">Email</div>
-            <div class="c-val">bharathi2mm2@gmail.com</div>
+          <div class="copy-email-wrap">
+            <div>
+              <div class="c-label">Email</div>
+              <div class="c-val">bharathi2mm2@gmail.com</div>
+            </div>
+            <button class="copy-btn" id="copyEmailBtn" onclick="copyEmail(event)" aria-label="Copy email">
+              📋
+              <span class="copy-tooltip">Copied!</span>
+            </button>
           </div>
         </a>
         <a href="tel:+919361592306" class="contact-card rv left">
@@ -1475,6 +1547,13 @@ footer b{
           <div>
             <div class="c-label">GitHub</div>
             <div class="c-val">github.com/Bharathi190</div>
+          </div>
+        </a>
+        <a href="https://bharathi190.github.io/portfolio" target="_blank" class="contact-card rv left">
+          <div class="c-icon" style="background:rgba(61,26,255,.1)">🌐</div>
+          <div>
+            <div class="c-label">Portfolio</div>
+            <div class="c-val">bharathi190.github.io/portfolio</div>
           </div>
         </a>
         <div class="contact-card rv left" style="cursor:default">
@@ -1866,6 +1945,37 @@ const hbg = document.getElementById('hbg');
 const nl = document.getElementById('navLinks');
 hbg.addEventListener('click', () => nl.classList.toggle('open'));
 nl.querySelectorAll('a').forEach(a => a.addEventListener('click', ()=>nl.classList.remove('open')));
+/* ══════════════════════════════════════
+   DARK / LIGHT THEME TOGGLE
+══════════════════════════════════════ */
+const themeBtn = document.getElementById('theme-toggle');
+const savedTheme = localStorage.getItem('theme') || 'dark';
+if(savedTheme === 'light') { document.body.classList.add('light'); themeBtn.textContent = '☀️'; }
+
+themeBtn.addEventListener('click', () => {
+  document.body.classList.toggle('light');
+  const isLight = document.body.classList.contains('light');
+  themeBtn.textContent = isLight ? '☀️' : '🌙';
+  localStorage.setItem('theme', isLight ? 'light' : 'dark');
+});
+
+/* ══════════════════════════════════════
+   COPY EMAIL
+══════════════════════════════════════ */
+function copyEmail(e) {
+  e.preventDefault();
+  e.stopPropagation();
+  navigator.clipboard.writeText('bharathi2mm2@gmail.com').then(() => {
+    const btn = document.getElementById('copyEmailBtn');
+    btn.classList.add('copied');
+    btn.textContent = '✅';
+    btn.innerHTML = '✅<span class="copy-tooltip">Copied!</span>';
+    setTimeout(() => {
+      btn.classList.remove('copied');
+      btn.innerHTML = '📋<span class="copy-tooltip">Copied!</span>';
+    }, 2000);
+  });
+}
 </script>
 </body>
 </html>
